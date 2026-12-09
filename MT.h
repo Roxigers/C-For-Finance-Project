@@ -4,7 +4,7 @@
 
 class MT {
 private:
-    std::mt19937 _generator;
+    std::mt19937 _gen;
 
     MT();
     MT(const MT&) = delete;
@@ -15,4 +15,5 @@ private:
 public:
     static double rand_unif();
     static double rand_norm();
+    static void reseed();
 };
