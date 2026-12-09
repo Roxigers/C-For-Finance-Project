@@ -6,6 +6,9 @@
 
 BlackScholesMCPricer::BlackScholesMCPricer(Option* option, double initial_price,
                                            double interest_rate, double volatility) {
+    if (option->isAmericanOption())
+        throw std::invalid_argument("Monte-Carlo : pas d'option americaine");
+
     _option = option;
     _initialPrice = initial_price;
     _interestRate = interest_rate;
