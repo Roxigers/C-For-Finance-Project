@@ -14,4 +14,5 @@ public:
     virtual double payoff(double z) const = 0;
     virtual double payoffPath(std::vector<double> path) const;
     virtual bool isAsianOption() const;
+    virtual bool isAmericanOption() const;
 };
