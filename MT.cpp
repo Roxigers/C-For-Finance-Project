@@ -1,6 +1,6 @@
 #include "MT.h"
 
-MT::MT() : _generator(std::random_device{}()) {
+MT::MT() : _generator(1984) {
 }
 
 MT& MT::getInstance() {
