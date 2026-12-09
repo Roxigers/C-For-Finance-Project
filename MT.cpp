@@ -1,6 +1,6 @@
 #include "MT.h"
 
-MT::MT() : _generator(1984) {
+MT::MT() : _gen(1984) {
 }
 
 MT& MT::getInstance() {
@@ -10,10 +10,14 @@ MT& MT::getInstance() {
 
 double MT::rand_unif() {
     std::uniform_real_distribution<double> dist(0.0, 1.0);
-    return dist(getInstance()._generator);
+    return dist(getInstance()._gen);
 }
 
 double MT::rand_norm() {
     std::normal_distribution<double> dist(0.0, 1.0);
-    return dist(getInstance()._generator);
+    return dist(getInstance()._gen);
+}
+
+void MT::reseed() {
+    getInstance()._gen.seed(1984);
 }
