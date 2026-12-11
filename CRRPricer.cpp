@@ -33,8 +33,8 @@ CRRPricer::CRRPricer(Option* option, int depth, double asset_price,
     _option = option;
     _depth = depth;
     _assetPrice = asset_price;
-    _up = std::exp((r + volatility * volatility / 2) * h + volatility * std::sqrt(h)) - 1;
-    _down = std::exp((r + volatility * volatility / 2) * h - volatility * std::sqrt(h)) - 1;
+    _up = std::exp((r + 0.5 * volatility * volatility) * h + volatility * std::sqrt(h)) - 1;
+    _down = std::exp((r + 0.5 * volatility * volatility) * h - volatility * std::sqrt(h)) - 1;
     _interestRate = std::exp(r * h) - 1;
     _computed = false;
 
