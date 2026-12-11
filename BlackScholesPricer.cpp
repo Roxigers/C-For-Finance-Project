@@ -36,7 +36,7 @@ double BlackScholesPricer::operator()() const {
         // Option vanille
         double K = _option->_strike;
         double T = _option->getExpiry();
-        double d1 = (std::log(S / K) + (r + sigma * sigma / 2) * T) / (sigma * std::sqrt(T));
+        double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
         double d2 = d1 - sigma * std::sqrt(T);
 
         if (_option->GetOptionType() == optionType::call)
@@ -48,7 +48,7 @@ double BlackScholesPricer::operator()() const {
         // Option digitale
         double K = _digitalOption->_strike;
         double T = _digitalOption->getExpiry();
-        double d1 = (std::log(S / K) + (r + sigma * sigma / 2) * T) / (sigma * std::sqrt(T));
+        double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
         double d2 = d1 - sigma * std::sqrt(T);
 
         if (_digitalOption->GetOptionType() == optionType::call)
@@ -67,7 +67,7 @@ double BlackScholesPricer::delta() const {
         // Option vanille
         double K = _option->_strike;
         double T = _option->getExpiry();
-        double d1 = (std::log(S / K) + (r + sigma * sigma / 2) * T) / (sigma * std::sqrt(T));
+        double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
 
         if (_option->GetOptionType() == optionType::call)
             return normalCDF(d1);
@@ -78,7 +78,7 @@ double BlackScholesPricer::delta() const {
         // Option digitale
         double K = _digitalOption->_strike;
         double T = _digitalOption->getExpiry();
-        double d1 = (std::log(S / K) + (r + sigma * sigma / 2) * T) / (sigma * std::sqrt(T));
+        double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
         double d2 = d1 - sigma * std::sqrt(T);
         double d = std::exp(-r * T) * normalPDF(d2) / (S * sigma * std::sqrt(T));
 
