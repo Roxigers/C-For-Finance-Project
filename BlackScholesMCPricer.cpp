@@ -42,7 +42,7 @@ void BlackScholesMCPricer::generate(int nb_paths) {
         double previousTime = 0;
         for (int k = 0; k < m; k++) {
             double dt = times[k] - previousTime;
-            S = S * std::exp((r - sigma * sigma / 2) * dt + sigma * std::sqrt(dt) * MT::rand_norm());
+            S = S * std::exp((r - 0.5 * sigma * sigma) * dt + sigma * std::sqrt(dt) * MT::rand_norm());
             path[k] = S;
             previousTime = times[k];
         }
